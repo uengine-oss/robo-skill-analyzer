@@ -14,6 +14,10 @@ graphmcp/
 zapamcom.profile.json
 .claude/skills/analyze-framework/references/scan-profile.sample.md
 
+# scan 실행 산출물 (per-run·target 특화 — 실행마다 생성, 커밋 안 함)
+.claude/skills/analyze-framework/references/scan-profile.json
+.claude/skills/analyze-framework/references/scan-profile.md
+
 # 실행 산출물
 run*.ndjson
 run*.log
