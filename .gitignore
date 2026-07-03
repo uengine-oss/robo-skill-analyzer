@@ -1,0 +1,25 @@
+# 로컬 환경 (커밋 제외)
+.venv/
+__pycache__/
+*.pyc
+
+# 로컬 전용 (manual §7)
+requirements.txt
+
+# 폐기 슬라이스 프로토타입 — 헌법 II(MCP 금지)로 skillkit가 대체. SDD 재구성본만 커밋.
+graphmcp/
+.mcp.json
+
+# 테스트/스파이크 fixture — zapamcom 특화(범용성 원칙상 레포에 안 담음)
+zapamcom.profile.json
+.claude/skills/analyze-framework/references/scan-profile.sample.md
+
+# 실행 산출물
+run*.ndjson
+run*.log
+*.usage.log
+*.residual.json
+r.json
+t020*
+spike*
+usage_final.json

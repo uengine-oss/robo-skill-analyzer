@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FrameworkSemanticOutput",
+  "description": "한 함수의 의미분석 결과 (1콜 통합). 자연어 필드는 코드 식별자 없이 도메인 언어로.",
+  "type": "object",
+  "required": ["summary", "stereotype", "logical_name", "table_insights", "rules", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {"type": "string", "description": "[핵심] 한 줄 + 빈 줄 + 내용. 단순 위임은 [핵심] 한 줄."},
+    "stereotype": {"type": "string", "enum": ["ApplicationService","DomainService","Repository","Factory","Command","Query","Validator","Translator","Adapter","Strategy","EventHandler","Scheduler","Helper","Controller","Initializer",""]},
+    "logical_name": {"type": "string", "description": "도메인 한 줄 표시명(22자 전후, 체언 어미, 형제와 차별)"},
+    "table_insights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table", "role", "columns"],
+        "properties": {
+          "table": {"type": "string"},
+          "role": {"type": "string", "enum": ["READ-only","WRITE-only","WRITE-then-READ","append-only","lookup","upsert"]},
+          "columns": {
+            "type": "array",
+            "items": {"type": "object", "required": ["name"], "properties": {
+              "name": {"type": "string"}, "logical_name": {"type": "string"}, "description": {"type": "string"}}}
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "도메인 가치 있는 가지만. 없으면 []. 재생성=동일동작.",
+      "items": {
+        "type": "object",
+        "required": ["statement", "coupled_domains", "examples"],
+        "properties": {
+          "statement": {"type": "string"},
+          "coupled_domains": {"type": "array", "items": {"type": "string"}},
+          "examples": {
+            "type": "array",
+            "items": {"type": "object", "required": ["given","when","then","affected_tables"], "properties": {
+              "given": {"type": "string"}, "when": {"type": "string"}, "then": {"type": "string"},
+              "affected_tables": {"type": "array", "items": {"type": "object", "required": ["table","op"], "properties": {
+                "table": {"type": "string"}, "op": {"type": "string", "enum": ["READ","INSERT","UPDATE","DELETE","MERGE"]}}}}}}
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "description": "0 = 최고. 4조건 다 만족하는 진짜 모호점만.",
+      "items": {"type": "object", "required": ["text","reason"], "properties": {
+        "text": {"type": "string"}, "reason": {"type": "string"}}}
+    }
+  }
+}
